@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light Bulb</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="phone">
+    <section class="toggle-wrapper">
+      <button type="button" class="toggle-button off-button active" id="offBtn">Off</button>
+      <button type="button" class="toggle-button on-button" id="onBtn">On</button>
+    </section>
+
+    <section class="bulb-box">
+      <svg
+        class="lightbulb-icon"
+        id="bulb"
+        viewBox="0 0 220 300"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          class="bulb-part"
+          d="M110 20
+             C55 20, 25 60, 25 120
+             C25 155, 42 180, 60 205
+             C74 224, 85 242, 90 260
+             H130
+             C135 242, 146 224, 160 205
+             C178 180, 195 155, 195 120
+             C195 60, 165 20, 110 20Z"
+        />
+
+        <rect class="bulb-part" x="90" y="248" width="40" height="18" />
+
+        <path
+          class="bulb-part"
+          d="M90 266
+             H130
+             V285
+             C130 295, 122 300, 115 300
+             H105
+             C98 300, 90 295, 90 285Z"
+        />
+
+        <path
+          class="bulb-shine"
+          d="M70 120
+             C70 95, 85 78, 112 74"
+        />
+      </svg>
+    </section>
+  </main>
+  
+  <script src="script.js"></script>
+</body>
+</html>

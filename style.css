@@ -1,0 +1,153 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --phone-bg: #e9e9e9;
+  --panel-bg: #dfe4ec;
+  --border-blue: #59b8ff;
+  --toggle-bg: #d9e0ea;
+  --toggle-active: #5aaee5;
+  --toggle-inactive: transparent;
+  --text-color: #111111;
+  --text-light: #ffffff;
+  --bulb-off: #063b68;
+  --bulb-on: #ead54f;
+  --shine-color: #eef2f8;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #bbe4ff, #022c47);
+}
+
+.phone {
+  width: 320px;
+  min-height: 70vh;
+  background-color: var(--phone-bg);
+  border: 2px solid var(--border-blue);
+  border-radius: 28px 28px 0 0;
+  padding: 90px 28px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10em;
+}
+
+.toggle-wrapper {
+  width: 100%;
+  max-width: 260px;
+  height: 35px;
+  background-color: var(--toggle-bg);
+  border: 2px solid var(--border-blue);
+  border-radius: 999px;
+  display: flex;
+  overflow: hidden;
+  margin-bottom: 36px;
+  
+}
+
+.toggle-button {
+  width: 50%;
+  border: none;
+  background: var(--toggle-inactive);
+  color: var(--text-color);
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 0.35s ease, color 0.35s ease, transform 0.2s ease;
+}
+
+.toggle-button:active {
+  transform: scale(0.97);
+}
+
+.toggle-button.active {
+  background-color: var(--toggle-active);
+  color: var(--text-color);
+}
+
+.bulb-box {
+  width: 100%;
+  max-width: 260px;
+  min-height: 380px;
+  background-color: var(--panel-bg);
+  border: 2px solid var(--border-blue);
+  border-radius: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.lightbulb-icon {
+  width: 210px;
+  height: auto;
+  display: block;
+}
+
+.bulb-part {
+  fill: var(--bulb-off);
+  transition: fill 0.45s ease, filter 0.45s ease, transform 0.35s ease;
+}
+
+.bulb-shine {
+  fill: none;
+  stroke: var(--shine-color);
+  stroke-width: 16;
+  stroke-linecap: round;
+  opacity: 0.2;
+  transition: opacity 0.45s ease;
+}
+
+.lightbulb-icon.on .bulb-part {
+  fill: var(--bulb-on);
+  filter: drop-shadow(0 0 14px rgba(234, 213, 79, 0.7));
+}
+
+.lightbulb-icon.on .bulb-shine {
+  opacity: 1;
+}
+
+.lightbulb-icon.animate-on {
+  animation: bulbOn 0.45s ease;
+}
+
+.lightbulb-icon.animate-off {
+  animation: bulbOff 0.45s ease;
+}
+
+@keyframes bulbOn {
+  0% {
+    transform: scale(0.92);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bulbOff {
+  0% {
+    transform: scale(1.04);
+  }
+  50% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.phone-bottom {
+  margin-top: auto;
+  height: 120px;
+  width: 100%;
+
+  background-color: var(--phone-bg); /* IKKE gradient */
+}
